@@ -1,0 +1,52 @@
+{
+  "plugin_key":"economics","name":"创业经济学","description":"覆盖稀缺与选择、供需、弹性、成本、边际决策、竞争、信息、激励、风险与单位经济，用于解释项目为什么这样选择。","version":"1.0.0","publisher":"创学智伴专业知识组","category":"经济学","icon":"query_stats","minimum_card_count":1000,"checked_at":"2026-10-13",
+  "sources":[
+    {"source_key":"book_openstax_economics_3e","source_type":"著作","title":"Principles of Economics 3e","authors":"David Shapiro; Daniel MacDonald; Steven A. Greenlaw","publisher":"OpenStax, Rice University","publication_year":2022,"edition":"3e","isbn":"9781951693596","url":"https://openstax.org/details/books/principles-economics-3e","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"开放教材；知识卡仍以自行撰写的项目应用摘要为主。"},
+    {"source_key":"book_mankiw_economics_10","source_type":"著作","title":"Principles of Economics","authors":"N. Gregory Mankiw","publisher":"Cengage","publication_year":2023,"edition":"10th edition","isbn":"9780357722718","url":"https://www.cengage.com/c/principles-of-economics-10e-mankiw/","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"只提炼公开目录中的通用经济学框架，不复制正文。"},
+    {"source_key":"book_nudge_final","source_type":"著作","title":"Nudge: The Final Edition","authors":"Richard H. Thaler; Cass R. Sunstein","publisher":"Yale University Press","publication_year":2021,"edition":"Final edition","isbn":"9780300262285","url":"https://yalebooks.yale.edu/book/9780300262285/nudge/","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"只提炼选择架构与行为经济学的公开概念。"},
+    {"source_key":"book_business_model_generation","source_type":"著作","title":"Business Model Generation","authors":"Alexander Osterwalder; Yves Pigneur","publisher":"Wiley","publication_year":2013,"edition":"eBook edition","isbn":"9781118656402","url":"https://www.strategyzer.com/library/business-model-generation","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"采用公开模型结构并自行撰写单位经济与资源应用说明。"}
+  ],
+  "node_coverage":[{"node_key":"business_model_validation","relevance":100},{"node_key":"market_validation","relevance":90},{"node_key":"organization_form_decision","relevance":75},{"node_key":"team_governance","relevance":60},{"node_key":"company_registration_preparation","relevance":55}],
+  "contexts":[
+    {"key":"resource","name":"资源有限期","focus":"时间、资金和成员注意力不能同时满足所有目标","action":"列出约束并给每项资源设置上限"},
+    {"key":"demand","name":"需求判断期","focus":"区分需要、愿望、支付能力和实际购买行为","action":"用价格、数量、频率和替代方案记录需求"},
+    {"key":"pricing","name":"价格决策期","focus":"价格同时影响需求、收入、定位和资源配置","action":"比较价格变化下的需求与贡献变化"},
+    {"key":"makebuy","name":"自建或合作期","focus":"比较内部完成与外部交易的全部成本和风险","action":"记录现金成本、协调成本、控制力和可逆性"},
+    {"key":"capacity","name":"产能安排期","focus":"固定能力、瓶颈和需求波动共同决定交付效率","action":"测量关键环节容量、利用率和等待时间"},
+    {"key":"uncertainty","name":"高不确定期","focus":"把不可知问题拆成可验证假设和可控制损失","action":"先做信息价值高且成本低的实验"},
+    {"key":"competition","name":"竞争进入期","focus":"顾客选择、竞争反应和进入壁垒会改变收益","action":"观察价格、差异、转换成本和竞争者反应"},
+    {"key":"growth","name":"规模增长期","focus":"增长可能降低平均成本，也可能放大协调与拥堵成本","action":"按规模区间比较单位成本和服务质量"},
+    {"key":"downturn","name":"需求下降期","focus":"沉没成本不能成为继续投入的唯一理由","action":"重新估计未来收益、可变成本和退出价值"},
+    {"key":"impact","name":"社会影响期","focus":"项目决策可能产生未计入交易价格的外部影响","action":"识别受影响者、正负外部性和改进机制"}
+  ],
+  "lenses":[
+    {"key":"opportunity","name":"机会成本","focus":"说明选择一项行动放弃了什么最佳替代方案","action":"写出至少一个被放弃选项及其价值"},
+    {"key":"marginal","name":"边际变化","focus":"比较多做或少做一个单位带来的新增收益和新增成本","action":"用小幅变化而非总量判断下一步"},
+    {"key":"incentive","name":"激励反应","focus":"预测成员、顾客、合作方会如何响应规则变化","action":"列出可能行为反应与防止扭曲的措施"},
+    {"key":"elasticity","name":"敏感程度","focus":"检查价格、时间或条件变化对数量的影响强弱","action":"设计两个以上条件水平进行比较"},
+    {"key":"risk","name":"风险概率","focus":"区分结果范围、发生概率、可承受损失和不可逆后果","action":"记录最好、基准、最坏情形及触发信号"},
+    {"key":"evidence","name":"数据检验","focus":"用可比较口径和实际数据修正直觉","action":"定义指标、数据来源、时间范围和判断阈值"}
+  ],
+  "concepts":[
+    {"key":"scarcity","category":"选择与资源","title":"稀缺与资源配置","core":"资源有限意味着项目必须在相互竞争的用途之间做选择。","action":"按目标贡献、紧迫性和不可逆性排序资源用途","caution":"同时宣布所有事项最高优先级等于没有优先级。","source_key":"book_openstax_economics_3e","source_locator":"Choice in a World of Scarcity","tags":["稀缺","资源"],"node_keys":["organization_form_decision","team_governance","business_model_validation"]},
+    {"key":"opportunity_cost","category":"选择与资源","title":"机会成本","core":"一项选择的真实成本包括因此放弃的最佳替代方案价值。","action":"在方案比较中明确被放弃选项及其预期价值","caution":"只统计现金支出会低估时间、注意力和延误成本。","source_key":"book_mankiw_economics_10","source_locator":"The cost of something is what you give up","tags":["机会成本","选择"],"node_keys":["organization_form_decision","team_governance","business_model_validation"]},
+    {"key":"marginal_analysis","category":"选择与资源","title":"边际分析","core":"决策应比较下一单位行动带来的边际收益与边际成本。","action":"把大决定拆成下一批、下一周或下一名顾客的增量判断","caution":"平均表现良好不代表继续增加投入仍然划算。","source_key":"book_openstax_economics_3e","source_locator":"Marginal decision-making","tags":["边际收益","边际成本"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"sunk_cost","category":"选择与资源","title":"沉没成本","core":"已经发生且无法收回的成本不应单独决定未来是否继续。","action":"只比较从现在开始各方案的未来收益、成本和风险","caution":"因为已经投入很多而继续错误路线会扩大损失。","source_key":"book_mankiw_economics_10","source_locator":"Costs and decision making","tags":["沉没成本","停止"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"demand","category":"市场与价格","title":"需求与需求量","core":"需求描述不同价格下愿意且能够购买的数量，而不是抽象喜欢程度。","action":"记录价格、数量、时间和顾客条件","caution":"口头表示需要不能直接替代购买行为。","source_key":"book_openstax_economics_3e","source_locator":"Demand and Supply","tags":["需求","购买"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"supply","category":"市场与价格","title":"供给与交付能力","core":"供给取决于价格、投入成本、技术、能力和预期等条件。","action":"按价格和规模估计团队愿意且能够交付的数量","caution":"市场有需求不代表项目具备稳定供给能力。","source_key":"book_openstax_economics_3e","source_locator":"Demand and Supply","tags":["供给","交付"],"node_keys":["business_model_validation"]},
+    {"key":"equilibrium","category":"市场与价格","title":"市场协调与短缺过剩","core":"价格和数量会随买卖双方行为调整，可能出现短缺、等待或过剩。","action":"同时观察未满足订单、库存、等待和拒绝交易","caution":"只看成交数量会遗漏被价格或产能排除的需求。","source_key":"book_openstax_economics_3e","source_locator":"Equilibrium price and quantity","tags":["均衡","短缺"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"elasticity","category":"市场与价格","title":"需求价格弹性","core":"需求对价格变化的敏感程度决定降价或提价对收入的影响。","action":"用小范围真实报价估计数量变化而非只问态度","caution":"不同顾客、时点和替代条件下弹性可能不同。","source_key":"book_openstax_economics_3e","source_locator":"Elasticity","tags":["弹性","价格"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"consumer_surplus","category":"市场与价格","title":"顾客剩余与价值空间","core":"顾客愿意支付与实际支付之间的差额反映部分获得价值。","action":"比较不同顾客的最高接受条件与实际价格","caution":"不能用单个高意愿顾客代表整个目标市场。","source_key":"book_mankiw_economics_10","source_locator":"Consumer surplus","tags":["顾客价值","支付意愿"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"fixed_variable","category":"成本与效率","title":"固定成本与可变成本","core":"固定成本不随短期数量变化，可变成本随交付数量变化。","action":"将成本按是否随一单、一人或一次服务变化分类","caution":"把成员无偿时间视为零成本会扭曲模式判断。","source_key":"book_openstax_economics_3e","source_locator":"Costs and Industry Structure","tags":["固定成本","可变成本"],"node_keys":["business_model_validation"]},
+    {"key":"average_marginal_cost","category":"成本与效率","title":"平均成本与边际成本","core":"平均成本说明总体效率，边际成本说明增加一个单位的代价。","action":"分别计算当前平均成本和下一单位增量成本","caution":"用平均成本报价可能无法覆盖高峰或异常订单。","source_key":"book_openstax_economics_3e","source_locator":"Production costs","tags":["平均成本","边际成本"],"node_keys":["business_model_validation"]},
+    {"key":"economies_scale","category":"成本与效率","title":"规模经济与规模不经济","core":"规模扩大可能分摊固定成本，也可能增加协调、拥堵和质量成本。","action":"按不同规模区间记录单位成本和失败率","caution":"不能默认订单越多单位经济一定越好。","source_key":"book_openstax_economics_3e","source_locator":"Economies of scale","tags":["规模经济","增长"],"node_keys":["business_model_validation"]},
+    {"key":"unit_economics","category":"成本与效率","title":"单位经济","core":"单位经济检查每个顾客、订单或服务单元带来的收入与可变贡献。","action":"定义一个分析单位并计算收入、直接成本、获客和服务成本","caution":"整体现金增加可能由预付款或补贴造成，不代表单位模式成立。","source_key":"book_business_model_generation","source_locator":"Revenue streams and cost structure","tags":["单位经济","贡献"],"node_keys":["business_model_validation"]},
+    {"key":"market_structure","category":"竞争与战略","title":"市场结构与竞争强度","core":"竞争者数量、差异程度、进入条件和议价能力影响项目行为。","action":"判断竞争来自直接产品、替代方案还是顾客自助","caution":"没有相同产品不等于没有竞争。","source_key":"book_openstax_economics_3e","source_locator":"Perfect Competition; Monopoly; Monopolistic Competition","tags":["市场结构","竞争"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"barriers","category":"竞争与战略","title":"进入壁垒与可持续优势","core":"资源、规模、网络、规则、品牌和转换成本可能影响新进入者。","action":"区分当前领先与竞争者难以复制的结构性条件","caution":"先发或做得早本身不一定形成持久壁垒。","source_key":"book_mankiw_economics_10","source_locator":"Market power and barriers to entry","tags":["壁垒","优势"],"node_keys":["business_model_validation"]},
+    {"key":"network_effect","category":"竞争与战略","title":"网络效应","core":"当更多用户加入提高其他用户价值时，项目可能形成网络效应。","action":"明确同侧或跨侧用户、价值机制和临界规模","caution":"用户数量增长不等于存在网络效应。","source_key":"book_openstax_economics_3e","source_locator":"Positive externalities and market dynamics","tags":["网络效应","平台"],"node_keys":["business_model_validation"]},
+    {"key":"information_asymmetry","category":"信息与行为","title":"信息不对称","core":"交易双方掌握信息不同会产生逆向选择、道德风险和信任成本。","action":"识别谁知道什么、何时知道以及如何验证","caution":"增加宣传不能替代认证、担保、评价或可追溯证据。","source_key":"book_openstax_economics_3e","source_locator":"Information, Risk, and Insurance","tags":["信息不对称","信任"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"incentives","category":"信息与行为","title":"激励相容","core":"规则会改变参与者行为，好的机制应让个人行动与项目目标尽量一致。","action":"预测奖励、收费、考核和分配规则可能诱发的行为","caution":"只设计奖励不考虑钻规则空子会产生反作用。","source_key":"book_mankiw_economics_10","source_locator":"People respond to incentives","tags":["激励","机制"],"node_keys":["team_governance","business_model_validation"]},
+    {"key":"choice_architecture","category":"信息与行为","title":"选择架构与默认项","core":"选项呈现、默认值、顺序和反馈会影响人的选择。","action":"让重要信息清晰、选择可比较并保留真实退出权","caution":"利用认知偏差诱导用户会损害信任并可能带来合规风险。","source_key":"book_nudge_final","source_locator":"Choice architecture","tags":["默认项","行为"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"externality","category":"社会与政策","title":"外部性与利益相关者","core":"项目行为可能给交易之外的人带来未计价的收益或成本。","action":"列出受影响者、影响路径、可测指标和降低负面影响办法","caution":"只看项目收入会遗漏环境、隐私和社区成本。","source_key":"book_openstax_economics_3e","source_locator":"Environmental Protection and Negative Externalities","tags":["外部性","影响"],"node_keys":["market_validation","business_model_validation"]}
+  ]
+}

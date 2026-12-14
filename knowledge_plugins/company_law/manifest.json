@@ -1,0 +1,66 @@
+{
+  "plugin_key": "company_law",
+  "name": "公司法与创业法律",
+  "description": "覆盖经营主体选择、公司设立、股东出资、治理、合同、用工、知识产权与退出风险。法律知识只用于项目学习和风险识别，具体办理必须复核现行官方规则。",
+  "version": "1.0.0",
+  "publisher": "创学智伴专业知识组",
+  "category": "经济法",
+  "icon": "gavel",
+  "minimum_card_count": 1000,
+  "checked_at": "2026-10-13",
+  "sources": [
+    {"source_key":"law_company_law_2023","source_type":"法律法规","title":"中华人民共和国公司法","authors":"全国人民代表大会常务委员会","publisher":"中国政府网","publication_year":2023,"edition":"2023年修订","url":"https://www.gov.cn/yaowen/liebiao/202312/content_6923395.htm","jurisdiction":"中华人民共和国","effective_date":"2024-07-01","checked_at":"2026-10-13","copyright_note":"法律文本作为规范依据；知识卡为自行撰写的项目学习提示。"},
+    {"source_key":"law_market_entity_registration","source_type":"法律法规","title":"中华人民共和国市场主体登记管理条例","authors":"国务院","publisher":"国家市场监督管理总局","publication_year":2021,"edition":"国务院令第746号","url":"https://www.samr.gov.cn/djzcj/zyfb/zjfb/art/2023/art_2a71fe3f890947e4860918946cb60386.html","jurisdiction":"中华人民共和国","effective_date":"2022-03-01","checked_at":"2026-10-13","copyright_note":"用于识别主体类型、登记事项与登记义务。"},
+    {"source_key":"law_civil_code_contract","source_type":"法律法规","title":"中华人民共和国民法典","authors":"全国人民代表大会","publisher":"全国人大法律法规数据库","publication_year":2020,"edition":"现行文本","url":"https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf","jurisdiction":"中华人民共和国","effective_date":"2021-01-01","checked_at":"2026-10-13","copyright_note":"用于合同、民事主体、代理和责任风险的学习提示。"},
+    {"source_key":"law_labor_contract","source_type":"法律法规","title":"中华人民共和国劳动合同法","authors":"全国人民代表大会常务委员会","publisher":"中国政府网","publication_year":2007,"edition":"现行有效文本","url":"https://www.gov.cn/flfg/2007-06/29/content_669394.htm","jurisdiction":"中华人民共和国","effective_date":"2008-01-01","checked_at":"2026-10-13","copyright_note":"用于识别创业项目用工和劳动合同基本风险。"},
+    {"source_key":"law_ecommerce","source_type":"法律法规","title":"中华人民共和国电子商务法","authors":"全国人民代表大会常务委员会","publisher":"中国政府网","publication_year":2018,"edition":"现行有效文本","url":"https://www.gov.cn/xinwen/2018-09/01/content_5318237.htm","jurisdiction":"中华人民共和国","effective_date":"2019-01-01","checked_at":"2026-10-13","copyright_note":"用于线上经营、经营者信息公示与消费者保护风险提示。"}
+  ],
+  "node_coverage": [
+    {"node_key":"organization_form_decision","relevance":100},
+    {"node_key":"company_registration_preparation","relevance":100},
+    {"node_key":"team_governance","relevance":75},
+    {"node_key":"business_model_validation","relevance":65}
+  ],
+  "contexts": [
+    {"key":"idea","name":"项目构想期","focus":"先识别行为边界和未来可能承担责任的主体","action":"列出尚未发生、准备发生和已经发生的经营行为"},
+    {"key":"team","name":"团队组建期","focus":"成员关系不能代替权责、授权和成果归属记录","action":"让每名成员分别确认身份、投入、授权和成果安排"},
+    {"key":"validation","name":"市场验证期","focus":"验证活动也可能产生合同、个人信息和消费者权益风险","action":"检查招募、试用、收费和数据记录是否需要告知或授权"},
+    {"key":"registration","name":"主体设立期","focus":"名称、住所、出资、章程和人员安排要与真实计划一致","action":"按所在地官方入口建立材料清单并记录核验日期"},
+    {"key":"contract","name":"首次签约期","focus":"口头承诺要转化为主体、标的、价款、履行和责任条款","action":"逐项检查合同主体、授权、交付、验收、付款和违约"},
+    {"key":"revenue","name":"开始收费期","focus":"收费会放大合同、发票、消费者和持续经营责任","action":"保存报价、订单、付款、交付和售后证据"},
+    {"key":"hiring","name":"首次用工期","focus":"合作、劳务与劳动关系不能只看协议名称","action":"根据真实管理、报酬和工作方式核验用工关系"},
+    {"key":"investment","name":"引入资金期","focus":"资金性质、权利安排和信息披露必须说清楚","action":"区分借款、投资、预付款和成员投入并形成书面记录"},
+    {"key":"growth","name":"业务扩张期","focus":"跨地区、线上经营和新增业务可能带来新许可与责任","action":"每次新增业务前复核经营范围、许可、合同和数据规则"},
+    {"key":"exit","name":"成员或项目退出期","focus":"退出不等于责任、资料、债权债务自动消失","action":"形成清算、交接、账号、知识产权和存量合同处理清单"}
+  ],
+  "lenses": [
+    {"key":"fact","name":"事实识别","focus":"把真实行为与名称、设想和口头说法区分开","action":"用时间、对象、金额和文件名称记录事实"},
+    {"key":"decision","name":"方案比较","focus":"比较不同选择的权利、义务、成本和可逆性","action":"至少列出两个方案及各自触发条件"},
+    {"key":"evidence","name":"证据留存","focus":"确保关键决定能够追溯到文件、沟通和官方核验","action":"指定证据文件、保管位置和负责人"},
+    {"key":"risk","name":"风险边界","focus":"识别最坏后果、触发信号和需要专业咨询的事项","action":"写明红线、预警信号和升级咨询条件"},
+    {"key":"execution","name":"执行清单","focus":"把规则翻译成负责人、期限和可检查交付物","action":"形成任务清单并标注完成状态"},
+    {"key":"review","name":"复盘更新","focus":"法律与登记要求会变化，项目事实也会变化","action":"记录本次依据版本和下次复核时间"}
+  ],
+  "concepts": [
+    {"key":"entity_types","category":"主体与责任","title":"经营主体类型选择","core":"公司、合伙企业、个人独资企业和个体工商户等主体在责任承担、治理和登记上存在差异。","action":"依据成员数量、持续交易、责任风险、融资与管理需要比较主体类型","caution":"不能把“注册公司”作为所有创业项目的默认答案。","source_key":"law_market_entity_registration","source_locator":"第二条至第三条","jurisdiction":"中华人民共和国","tags":["主体类型","责任"],"node_keys":["organization_form_decision","company_registration_preparation"]},
+    {"key":"legal_person","category":"主体与责任","title":"公司法人财产与股东责任","core":"公司具有独立法人财产并以其财产承担债务，股东责任和公司责任需要区分。","action":"把个人账户、公司账户、项目财产和个人承诺分别记录","caution":"有限责任不等于任何情况下股东都没有风险。","source_key":"law_company_law_2023","source_locator":"第三条至第四条","jurisdiction":"中华人民共和国","tags":["法人财产","有限责任"],"node_keys":["organization_form_decision","company_registration_preparation"]},
+    {"key":"articles","category":"设立与登记","title":"公司章程约束","core":"公司章程是公司治理和成员权利义务的重要内部依据。","action":"把名称、住所、经营范围、出资和治理安排转化为可执行章程事项","caution":"套用模板不能替代成员对关键条款的真实确认。","source_key":"law_company_law_2023","source_locator":"第五条、第四十五条至第四十六条","jurisdiction":"中华人民共和国","tags":["章程","治理"],"node_keys":["company_registration_preparation","team_governance"]},
+    {"key":"registration_items","category":"设立与登记","title":"公司登记与公示事项","core":"公司设立、变更和有关信息需要依法登记或公示。","action":"建立登记事项、备案事项和内部事项三类清单","caution":"未及时变更登记可能影响对外效力和合规状态。","source_key":"law_company_law_2023","source_locator":"第二章公司登记","jurisdiction":"中华人民共和国","tags":["登记","公示"],"node_keys":["company_registration_preparation"]},
+    {"key":"name_address","category":"设立与登记","title":"名称与住所真实性","core":"公司应有符合规定的名称和与主要办事机构相联系的住所。","action":"核验名称可用性、住所证明和实际办公安排","caution":"不同地区对住所材料和集群登记可能有不同要求。","source_key":"law_company_law_2023","source_locator":"第六条至第八条","jurisdiction":"中华人民共和国","tags":["名称","住所"],"node_keys":["company_registration_preparation"]},
+    {"key":"business_scope","category":"设立与登记","title":"经营范围与许可事项","core":"经营范围由章程规定，依法需要批准的项目应完成相应批准。","action":"先用普通话写实际业务，再通过官方系统形成并核验规范表述","caution":"复制其他企业经营范围不能证明本项目具备许可条件。","source_key":"law_company_law_2023","source_locator":"第九条","jurisdiction":"中华人民共和国","tags":["经营范围","许可"],"node_keys":["company_registration_preparation","business_model_validation"]},
+    {"key":"capital","category":"股东与出资","title":"认缴出资期限与能力","core":"股东认缴出资应与章程约定、法定期限和真实履行能力相匹配。","action":"逐人记录金额、方式、期限、资金来源和不能履行时的处理","caution":"注册资本不是越大越好，异常承诺会增加责任风险。","source_key":"law_company_law_2023","source_locator":"第四十七条及相关配套规则","jurisdiction":"中华人民共和国","tags":["注册资本","认缴"],"node_keys":["company_registration_preparation"]},
+    {"key":"noncash","category":"股东与出资","title":"非货币财产出资","core":"可以依法用可估价并可转让的非货币财产出资，但需要评估和办理权利转移。","action":"核验资产权属、估值依据、可转让性和交付手续","caution":"想法、一般劳务或权属不清资产不能当然作为有效出资。","source_key":"law_company_law_2023","source_locator":"第四十八条至第四十九条","jurisdiction":"中华人民共和国","tags":["非货币出资","资产"],"node_keys":["company_registration_preparation"]},
+    {"key":"equity_transfer","category":"股东与出资","title":"有限责任公司股权转让","core":"股权转让会改变成员结构、权利义务和公司控制关系。","action":"记录转让对象、价格、付款、通知、股东名册和登记变更安排","caution":"口头退出或内部转账不能自动完成股权转让。","source_key":"law_company_law_2023","source_locator":"第四章有限责任公司的股权转让","jurisdiction":"中华人民共和国","tags":["股权转让","退出"],"node_keys":["company_registration_preparation","team_governance"]},
+    {"key":"shareholder_meeting","category":"公司治理","title":"股东会职权与决议","core":"重大事项需要按照法律和章程确定的职权、程序与表决规则作出决定。","action":"为方向、预算、人员、融资和章程修改建立决策权限表","caution":"所有事情都靠临时口头商量会导致程序与证据缺口。","source_key":"law_company_law_2023","source_locator":"有限责任公司组织机构相关条款","jurisdiction":"中华人民共和国","tags":["股东会","决议"],"node_keys":["team_governance","company_registration_preparation"]},
+    {"key":"directors_duties","category":"公司治理","title":"董事高管忠实勤勉义务","core":"董事和高级管理人员执行职务时应维护公司利益并履行忠实、勤勉义务。","action":"识别关联交易、利益冲突、越权承诺和重大信息遗漏","caution":"担任职务不只是头衔，还伴随法定义务和责任。","source_key":"law_company_law_2023","source_locator":"第八章董事监事高级管理人员资格和义务","jurisdiction":"中华人民共和国","tags":["忠实义务","勤勉义务"],"node_keys":["team_governance","company_registration_preparation"]},
+    {"key":"legal_representative","category":"公司治理","title":"法定代表人与授权","core":"法定代表人和受托代理人的权限、内部限制与对外行为需要区分。","action":"明确谁能签合同、用印、付款和代表项目作出承诺","caution":"内部没有授权不必然消除对外行为产生的风险。","source_key":"law_civil_code_contract","source_locator":"总则编代理制度及公司法相关条款","jurisdiction":"中华人民共和国","tags":["法定代表人","授权"],"node_keys":["team_governance","company_registration_preparation"]},
+    {"key":"contract_elements","category":"合同与交易","title":"合同核心条款","core":"合同应让主体、标的、数量质量、价款、履行、违约和争议处理可以确定。","action":"用交易流程逐项检查承诺、交付、验收、付款和售后","caution":"只写合作愿景而缺少履行标准会放大争议。","source_key":"law_civil_code_contract","source_locator":"合同编通则","jurisdiction":"中华人民共和国","tags":["合同","履行"],"node_keys":["business_model_validation","organization_form_decision"]},
+    {"key":"standard_terms","category":"合同与交易","title":"格式条款提示说明","core":"提供格式条款的一方需要依法履行提示说明等义务并避免不合理排除对方权利。","action":"突出显示费用、自动续费、退款、免责和争议处理条款","caution":"把重要限制藏在长文本中不等于已经有效告知。","source_key":"law_civil_code_contract","source_locator":"合同编格式条款规则","jurisdiction":"中华人民共和国","tags":["格式条款","提示"],"node_keys":["business_model_validation"]},
+    {"key":"breach","category":"合同与交易","title":"违约责任与证据","core":"违约处理需要结合约定、实际履行、损失和减损行为判断。","action":"保存订单、沟通、交付、验收、催告和损失证明","caution":"约定高额违约金不代表一定会按原数额获得支持。","source_key":"law_civil_code_contract","source_locator":"合同编违约责任","jurisdiction":"中华人民共和国","tags":["违约","证据"],"node_keys":["business_model_validation"]},
+    {"key":"labor_relation","category":"用工与组织","title":"劳动关系事实判断","core":"劳动关系判断关注真实管理、报酬、工作内容和组织从属性，而不只看协议名称。","action":"记录工作安排、考勤、报酬、管理方式和持续时间","caution":"把员工称为合伙人或兼职不能当然排除劳动关系。","source_key":"law_labor_contract","source_locator":"总则及劳动合同订立规则","jurisdiction":"中华人民共和国","tags":["劳动关系","用工"],"node_keys":["team_governance","business_model_validation"]},
+    {"key":"labor_contract","category":"用工与组织","title":"劳动合同订立与必备事项","core":"建立劳动关系后需要依法订立劳动合同并约定必要事项。","action":"核验岗位、地点、时间、报酬、社保、保护和合同期限","caution":"未依法订立书面合同可能产生额外责任。","source_key":"law_labor_contract","source_locator":"第二章劳动合同订立","jurisdiction":"中华人民共和国","tags":["劳动合同","必备条款"],"node_keys":["team_governance","business_model_validation"]},
+    {"key":"online_disclosure","category":"线上经营","title":"电子商务经营者信息公示","core":"线上经营者可能需要依法办理登记并持续公示主体和许可等信息。","action":"核验平台页面、营业执照链接、许可信息和变更更新","caution":"在社交媒体或小程序交易也可能触发线上经营义务。","source_key":"law_ecommerce","source_locator":"电子商务经营者一般义务","jurisdiction":"中华人民共和国","tags":["电子商务","信息公示"],"node_keys":["organization_form_decision","business_model_validation"]},
+    {"key":"consumer_protection","category":"线上经营","title":"消费者知情与售后责任","core":"经营者应真实、准确披露商品服务信息并依法处理售后和争议。","action":"检查价格、规格、限制条件、退款流程和客服记录","caution":"营销页面的夸大承诺会转化为交易与声誉风险。","source_key":"law_ecommerce","source_locator":"电子商务合同订立与履行相关规则","jurisdiction":"中华人民共和国","tags":["消费者","售后"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"dissolution","category":"退出与清算","title":"公司解散与清算","core":"公司停止经营后仍需依法处理解散、清算、债权债务和注销。","action":"建立资产、债务、合同、员工、税务、公告和资料归档清单","caution":"不经营或不再使用营业执照不等于公司自动消失。","source_key":"law_company_law_2023","source_locator":"第十二章公司解散和清算","jurisdiction":"中华人民共和国","tags":["解散","清算"],"node_keys":["company_registration_preparation","business_model_validation"]}
+  ]
+}

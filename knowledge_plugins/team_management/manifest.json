@@ -1,0 +1,52 @@
+{
+  "plugin_key":"team_management","name":"团队管理","description":"覆盖创始成员选择、角色分工、决策权、目标、沟通、会议、冲突、心理安全、贡献记录、激励、退出与团队复盘。","version":"1.0.0","publisher":"创学智伴专业知识组","category":"团队管理","icon":"groups","minimum_card_count":1000,"checked_at":"2026-10-13",
+  "sources":[
+    {"source_key":"book_founders_dilemmas","source_type":"著作","title":"The Founder's Dilemmas","authors":"Noam Wasserman","publisher":"Princeton University Press","publication_year":2012,"edition":"First edition","isbn":"9780691149134","url":"https://press.princeton.edu/books/hardcover/9780691149134/the-founders-dilemmas","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"依据出版社公开书目信息提炼创始团队决策主题，不复制案例正文。"},
+    {"source_key":"book_fearless_organization","source_type":"著作","title":"The Fearless Organization","authors":"Amy C. Edmondson","publisher":"Wiley","publication_year":2018,"edition":"1st edition","isbn":"9781119477242","url":"https://www.wiley.com/en-us/The+Fearless+Organization-p-9781119477242","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"只提炼心理安全的公开概念并自行撰写项目应用。"},
+    {"source_key":"book_leading_teams","source_type":"著作","title":"Leading Teams: Setting the Stage for Great Performances","authors":"J. Richard Hackman","publisher":"Harvard Business Review Press","publication_year":2002,"edition":"First edition","isbn":"9781578513338","url":"https://store.hbr.org/product/leading-teams-setting-the-stage-for-great-performances/8605","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"只提炼团队有效性的公开框架，不复制正文。"},
+    {"source_key":"research_google_team_effectiveness","source_type":"研究资料","title":"Understand team effectiveness","authors":"Google re:Work","publisher":"Google","publication_year":2015,"edition":"在线研究指南","url":"https://rework.withgoogle.com/blog/five-keys-to-a-successful-google-team/","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"采用公开研究总结中的团队有效性主题并自行撰写应用卡。"}
+  ],
+  "node_coverage":[{"node_key":"team_governance","relevance":100},{"node_key":"organization_form_decision","relevance":85},{"node_key":"market_validation","relevance":65},{"node_key":"business_model_validation","relevance":65},{"node_key":"company_registration_preparation","relevance":60}],
+  "contexts":[
+    {"key":"formation","name":"团队组建期","focus":"成员选择、互补能力与合作预期需要同时核验","action":"逐人记录动机、能力、资源、时间和回报预期"},
+    {"key":"goal","name":"目标澄清期","focus":"共同方向需要转化为可验证成果和优先顺序","action":"形成一个阶段目标、成功标准和不做事项"},
+    {"key":"role","name":"角色分工期","focus":"责任人、协作者和最终决策者不能混在一起","action":"为关键交付物指定唯一负责人和截止时间"},
+    {"key":"decision","name":"重大决策期","focus":"不同事项需要不同决策权限和升级规则","action":"记录提案人、参与人、决定人和决定依据"},
+    {"key":"execution","name":"密集执行期","focus":"同步依赖、障碍与承诺比频繁汇报更重要","action":"用短周期看板记录交付、阻碍和下一步"},
+    {"key":"conflict","name":"意见冲突期","focus":"区分任务争论、流程争论、关系冲突与价值冲突","action":"先复述事实和共同目标，再讨论方案和规则"},
+    {"key":"pressure","name":"高压延期时","focus":"压力会放大信息隐藏、指责和短期行为","action":"公开约束、风险和需要支持的事项"},
+    {"key":"growth","name":"成员增长期","focus":"隐性默契需要转化为可复制的角色、流程和记录","action":"更新入组说明、权限、交付标准和反馈方式"},
+    {"key":"reward","name":"贡献分配期","focus":"投入、责任、风险与回报需要可解释且可调整","action":"以阶段记录讨论贡献而不是依靠印象"},
+    {"key":"exit","name":"成员退出期","focus":"退出安排要保护个人、团队、资料和未完成承诺","action":"执行通知、交接、权限回收、成果使用和结算清单"}
+  ],
+  "lenses":[
+    {"key":"clarity","name":"清晰度","focus":"检查目标、角色、责任和标准是否被不同成员一致理解","action":"让成员分别复述并记录差异"},
+    {"key":"commitment","name":"承诺度","focus":"区分口头同意与真实时间、资源和行为投入","action":"把承诺写成数量、期限和可观察交付"},
+    {"key":"authority","name":"权责匹配","focus":"确保承担结果的人拥有必要信息、资源和决策权限","action":"列出责任、权限和需要升级的边界"},
+    {"key":"safety","name":"心理安全","focus":"让成员能够提出问题、错误、异议和求助而不受羞辱","action":"由负责人先暴露不确定性并邀请具体异议"},
+    {"key":"evidence","name":"贡献证据","focus":"用交付物、反馈和问题解决记录替代主观印象","action":"指定贡献记录方式和固定复核周期"},
+    {"key":"learning","name":"团队学习","focus":"把失误和冲突转化为流程、规则与能力改进","action":"写明发生了什么、为何发生和下次改变什么"}
+  ],
+  "concepts":[
+    {"key":"cofounder_choice","category":"成员与关系","title":"共同创始人选择","core":"共同创始人选择要同时评估能力互补、价值观、投入、关系和冲突处理。","action":"通过一段真实合作任务观察而不是只凭熟悉程度决定","caution":"朋友关系和相似兴趣不能替代合作证据。","source_key":"book_founders_dilemmas","source_locator":"Solo-versus-team dilemmas","tags":["创始人","选择"],"node_keys":["organization_form_decision","team_governance"]},
+    {"key":"expectations","category":"成员与关系","title":"成员预期对齐","core":"成员对目标、时间、收入、成长和控制权的不同预期会形成后续冲突。","action":"让成员先独立填写预期，再集中讨论差异","caution":"表面一致可能只是没有问到具体条件。","source_key":"book_founders_dilemmas","source_locator":"Relationship, role and reward dilemmas","tags":["预期","对齐"],"node_keys":["team_governance"]},
+    {"key":"team_boundary","category":"成员与关系","title":"核心成员边界","core":"团队需要明确谁是核心成员、顾问、兼职协作者或外部合作方。","action":"依据持续投入、责任、决策权和风险承担定义身份","caution":"模糊身份会引发成果、回报和授权争议。","source_key":"book_leading_teams","source_locator":"Real team and bounded membership","tags":["成员边界","身份"],"node_keys":["team_governance"]},
+    {"key":"purpose","category":"目标与方向","title":"有意义的共同方向","core":"清晰且有挑战的方向帮助成员判断取舍并协调行动。","action":"把方向转化为本阶段要改变的对象、结果和原因","caution":"宽泛愿景不能代替近期可检验目标。","source_key":"book_leading_teams","source_locator":"Compelling direction","tags":["方向","目标"],"node_keys":["team_governance","market_validation"]},
+    {"key":"success_criteria","category":"目标与方向","title":"成功标准","core":"团队需要在行动前约定什么结果算完成、达标或失败。","action":"为成果定义数量、质量、期限和证据标准","caution":"完成步骤不等于产生了目标结果。","source_key":"research_google_team_effectiveness","source_locator":"Structure and clarity","tags":["成功标准","清晰"],"node_keys":["team_governance","market_validation","business_model_validation"]},
+    {"key":"priority","category":"目标与方向","title":"优先级与不做清单","core":"共同优先级要求团队明确资源首先支持什么以及暂时不做什么。","action":"限制同时推进的关键目标数量并记录延后事项","caution":"频繁插入新任务会破坏承诺和可预测性。","source_key":"book_leading_teams","source_locator":"Enabling structure","tags":["优先级","取舍"],"node_keys":["team_governance"]},
+    {"key":"role_design","category":"角色与协作","title":"角色与交付物设计","core":"角色应围绕结果和交付物定义，而不只是职位名称。","action":"为每项关键成果明确负责人、协作者、期限和验收人","caution":"多人共同负责常导致无人承担最终结果。","source_key":"research_google_team_effectiveness","source_locator":"Structure and clarity","tags":["角色","交付"],"node_keys":["team_governance"]},
+    {"key":"complementarity","category":"角色与协作","title":"能力互补与缺口","core":"有效团队既需要互补能力，也需要识别无人具备的关键能力。","action":"把任务能力要求与成员证据进行映射","caution":"性格不同不等于能力互补。","source_key":"book_founders_dilemmas","source_locator":"Team composition dilemmas","tags":["能力","互补"],"node_keys":["team_governance"]},
+    {"key":"handoff","category":"角色与协作","title":"依赖与交接","core":"任务之间的输入输出、完成标准和交接时间决定协作效率。","action":"为关键依赖写清输入、输出、格式、时点和异常处理","caution":"只分任务不管理依赖会在最后集中暴露问题。","source_key":"book_leading_teams","source_locator":"Enabling structure and coordination","tags":["依赖","交接"],"node_keys":["team_governance"]},
+    {"key":"decision_rights","category":"决策与治理","title":"决策权分配","core":"团队应根据事项影响和专业性明确谁提案、谁参与、谁决定。","action":"建立方向、预算、产品、合作和人员事项的决策表","caution":"所有事项都要求全员一致会拖慢执行并隐藏责任。","source_key":"book_founders_dilemmas","source_locator":"Role and control dilemmas","tags":["决策权","治理"],"node_keys":["team_governance","company_registration_preparation"]},
+    {"key":"decision_record","category":"决策与治理","title":"决策记录","core":"重要决定需要保留问题、选项、依据、异议、结论和复核时间。","action":"使用统一决策日志并关联证据文件","caution":"只记录最终结论会丢失条件和反对理由。","source_key":"book_leading_teams","source_locator":"Team process and learning","tags":["决策日志","证据"],"node_keys":["team_governance","business_model_validation"]},
+    {"key":"meeting","category":"沟通与会议","title":"会议目的与产出","core":"会议应服务于同步、讨论、决策或复盘中的明确目的。","action":"会前写明输入和目的，会后记录决定、负责人和期限","caution":"用会议替代异步准备会浪费团队注意力。","source_key":"book_leading_teams","source_locator":"Team processes","tags":["会议","产出"],"node_keys":["team_governance"]},
+    {"key":"information_flow","category":"沟通与会议","title":"信息透明与最小充分同步","core":"成员需要及时获得完成职责所需的信息，同时避免无目的信息负担。","action":"约定项目事实、风险、决定和交付状态的固定记录位置","caution":"群聊消息不能替代可检索的正式记录。","source_key":"research_google_team_effectiveness","source_locator":"Dependability; structure and clarity","tags":["信息","同步"],"node_keys":["team_governance"]},
+    {"key":"psych_safety","category":"心理安全与反馈","title":"心理安全","core":"心理安全使成员能够提出问题、承认错误、表达异议和寻求帮助。","action":"负责人主动说明不确定性并对坏消息先表示感谢","caution":"心理安全不等于降低标准或回避责任。","source_key":"book_fearless_organization","source_locator":"Psychological safety","tags":["心理安全","异议"],"node_keys":["team_governance"]},
+    {"key":"feedback","category":"心理安全与反馈","title":"基于事实的反馈","core":"有效反馈描述具体行为、影响和下一步，而不是给人贴标签。","action":"在接近事件的时间提供可行动反馈并确认理解","caution":"积累到最终爆发会把任务问题转化为关系问题。","source_key":"book_fearless_organization","source_locator":"Learning behavior and speaking up","tags":["反馈","行为"],"node_keys":["team_governance"]},
+    {"key":"conflict","category":"冲突与修复","title":"任务冲突与关系冲突","core":"对方案的任务争论可以改善决定，针对人的关系冲突会伤害合作。","action":"把争论重新表述为共同目标、事实差异和方案条件","caution":"压制所有分歧会让重要风险失去表达机会。","source_key":"book_fearless_organization","source_locator":"Productive disagreement","tags":["冲突","争论"],"node_keys":["team_governance"]},
+    {"key":"repair","category":"冲突与修复","title":"冲突修复协议","core":"团队需要约定直接沟通、第三方协助、暂停和升级处理的顺序。","action":"记录问题、影响、各方需要、可接受方案和复核时间","caution":"只要求成员“互相理解”不足以改变重复发生的结构问题。","source_key":"book_leading_teams","source_locator":"Coaching and team process","tags":["修复","升级"],"node_keys":["team_governance"]},
+    {"key":"contribution","category":"贡献与激励","title":"贡献记录","core":"贡献需要综合时间、交付、责任、资源和风险承担，并定期复核。","action":"用阶段交付和问题解决记录支持贡献讨论","caution":"只按在线时长或自我陈述分配回报会产生偏差。","source_key":"book_founders_dilemmas","source_locator":"Reward dilemmas","tags":["贡献","记录"],"node_keys":["team_governance"]},
+    {"key":"reward","category":"贡献与激励","title":"回报与激励安排","core":"回报安排应考虑历史投入、未来贡献、持续承诺和退出条件。","action":"区分现金、成长、控制权、署名和长期权益并写明条件","caution":"过早平均分配可能掩盖后续投入差异。","source_key":"book_founders_dilemmas","source_locator":"Equity and reward dilemmas","tags":["回报","激励"],"node_keys":["team_governance","company_registration_preparation"]},
+    {"key":"exit","category":"退出与成长","title":"成员退出与交接","core":"退出机制应处理通知、任务、账号、资料、成果使用、费用和未完承诺。","action":"建立退出清单并指定交接验收人","caution":"删除群聊或口头离开不会自动解决权利义务。","source_key":"book_founders_dilemmas","source_locator":"Relationship and separation dilemmas","tags":["退出","交接"],"node_keys":["team_governance"]}
+  ]
+}

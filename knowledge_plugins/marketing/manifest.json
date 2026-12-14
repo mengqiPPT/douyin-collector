@@ -1,0 +1,52 @@
+{
+  "plugin_key":"marketing","name":"市场营销","description":"覆盖市场研究、细分与定位、消费者决策、产品、定价、渠道、传播、销售、服务与增长验证。","version":"1.0.0","publisher":"创学智伴专业知识组","category":"市场营销","icon":"campaign","minimum_card_count":1000,"checked_at":"2026-10-13",
+  "sources":[
+    {"source_key":"book_marketing_management_16","source_type":"著作","title":"Marketing Management","authors":"Philip Kotler; Kevin Lane Keller; Alexander Chernev","publisher":"Pearson","publication_year":2022,"edition":"16th edition","isbn":"9780137344161","url":"https://www.pearson.com/en-us/subject-catalog/p/marketing-management/P200000005952","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"只提炼公开概念框架并自行撰写项目应用卡，不复制正文。"},
+    {"source_key":"book_testing_business_ideas","source_type":"著作","title":"Testing Business Ideas: A Field Guide for Rapid Experimentation","authors":"David J. Bland; Alexander Osterwalder","publisher":"Wiley","publication_year":2019,"edition":"1st edition","isbn":"9781119551423","url":"https://www.strategyzer.com/library/testing-business-ideas-book","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"只使用作者机构公开介绍的实验思想并自行撰写应用说明。"},
+    {"source_key":"book_startup_owners_manual","source_type":"著作","title":"The Startup Owner's Manual","authors":"Steve Blank; Bob Dorf","publisher":"Wiley","publication_year":2020,"edition":"eBook edition","isbn":"9781119690726","url":"https://www.wiley.com/en-us/The+Startup+Owner%27s+Manual-p-9781119690726","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"提炼客户发现与验证的通用流程，不复制案例正文。"},
+    {"source_key":"book_business_model_generation","source_type":"著作","title":"Business Model Generation","authors":"Alexander Osterwalder; Yves Pigneur","publisher":"Wiley","publication_year":2013,"edition":"eBook edition","isbn":"9781118656402","url":"https://www.strategyzer.com/library/business-model-generation","jurisdiction":"通用","checked_at":"2026-10-13","copyright_note":"采用作者机构公开的模型结构并自行撰写教学应用。"}
+  ],
+  "node_coverage":[{"node_key":"market_validation","relevance":100},{"node_key":"business_model_validation","relevance":95},{"node_key":"organization_form_decision","relevance":55},{"node_key":"team_governance","relevance":45}],
+  "contexts":[
+    {"key":"idea","name":"项目构想期","focus":"区分创始人的想法与顾客真实问题","action":"记录问题假设、目标顾客和当前替代方案"},
+    {"key":"discovery","name":"顾客发现期","focus":"理解顾客行为、情境、动机和阻力","action":"开展开放式访谈并保留匿名原话"},
+    {"key":"segment","name":"市场细分期","focus":"选择足够具体且可触达的优先顾客群","action":"用需求、行为、场景和支付能力形成细分"},
+    {"key":"prototype","name":"原型测试期","focus":"用低成本原型观察行动而不是收集礼貌评价","action":"记录点击、预约、试用、完成和放弃行为"},
+    {"key":"pricing","name":"定价验证期","focus":"把价格假设转化为真实报价或预售证据","action":"在相同条件下测试价格、接受率和拒绝原因"},
+    {"key":"channel","name":"渠道试验期","focus":"比较不同渠道的触达质量、成本和转化","action":"逐渠道记录曝光、有效接触、行动和成本"},
+    {"key":"launch","name":"首次发布期","focus":"让目标顾客快速理解价值、信任和下一步行动","action":"检查核心信息、证据、行动入口和反馈路径"},
+    {"key":"sale","name":"首次成交期","focus":"识别从兴趣到付款和交付的关键阻力","action":"绘制线索、沟通、报价、成交和履约漏斗"},
+    {"key":"retention","name":"留存复购期","focus":"区分一次尝试与持续获得价值","action":"记录回访、重复使用、复购、推荐和流失原因"},
+    {"key":"growth","name":"增长扩张期","focus":"确认增长是否可重复且单位经济可承受","action":"比较不同人群和渠道的转化、留存与成本"}
+  ],
+  "lenses":[
+    {"key":"customer","name":"顾客视角","focus":"用顾客任务、行为和原话替代内部猜测","action":"写出一条可追溯的顾客证据"},
+    {"key":"evidence","name":"证据强度","focus":"区分观点、意向、行为、交易和持续使用证据","action":"给每个判断标注证据类型与样本"},
+    {"key":"competition","name":"替代与竞争","focus":"观察顾客当前如何解决以及为什么不切换","action":"比较至少三种现实替代方案"},
+    {"key":"funnel","name":"转化路径","focus":"找到触达、理解、行动、支付和留存中的流失点","action":"记录各步骤数量和主要阻力"},
+    {"key":"metric","name":"指标阈值","focus":"在行动前定义通过、不通过和继续观察标准","action":"写明样本、时间、数量与判断阈值"},
+    {"key":"learning","name":"学习复盘","focus":"把结果转化为继续、修改或停止的决定","action":"说明证据支持什么、不支持什么和下一实验"}
+  ],
+  "concepts":[
+    {"key":"research","category":"市场研究","title":"营销研究问题设计","core":"营销研究应从具体决策出发，明确需要减少哪项不确定性。","action":"先写决策问题，再确定信息、对象和方法","caution":"收集很多数据不等于解决了决策问题。","source_key":"book_marketing_management_16","source_locator":"Conducting Marketing Research","tags":["研究问题","决策"],"node_keys":["market_validation"]},
+    {"key":"qualitative","category":"市场研究","title":"定性访谈与观察","core":"访谈和观察用于理解顾客语言、行为情境、动机与未满足需要。","action":"优先追问最近一次真实经历和具体行为","caution":"诱导性问题会把创始人的答案塞给受访者。","source_key":"book_startup_owners_manual","source_locator":"Customer discovery","tags":["访谈","观察"],"node_keys":["market_validation"]},
+    {"key":"quantitative","category":"市场研究","title":"定量样本与指标","core":"定量研究用于估计频率、差异和关系，样本来源会影响结论边界。","action":"定义总体、样本、指标口径和缺失数据处理","caution":"小规模便利样本不能外推为整个市场。","source_key":"book_marketing_management_16","source_locator":"Marketing research and measurement","tags":["样本","指标"],"node_keys":["market_validation"]},
+    {"key":"segmentation","category":"战略营销","title":"市场细分","core":"市场细分应识别需求、行为或响应方式有实质差异的顾客群。","action":"用可观察变量描述每个细分并比较吸引力","caution":"只按年龄性别分组可能无法解释购买行为。","source_key":"book_marketing_management_16","source_locator":"Identifying Market Segments","tags":["细分","顾客"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"targeting","category":"战略营销","title":"目标市场选择","core":"目标市场选择需要同时考虑需求强度、可触达性、竞争和自身能力。","action":"建立细分评分表并说明优先顺序","caution":"选择所有人通常意味着没有真正的优先级。","source_key":"book_marketing_management_16","source_locator":"Targeting customers","tags":["目标市场","优先级"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"positioning","category":"战略营销","title":"差异化定位","core":"定位说明项目为哪类顾客在何种场景提供何种不同价值。","action":"把顾客、场景、替代方案、差异和证据写成一句话","caution":"口号和形容词不能替代可验证的差异。","source_key":"book_marketing_management_16","source_locator":"Positioning","tags":["定位","差异化"],"node_keys":["business_model_validation"]},
+    {"key":"customer_job","category":"顾客价值","title":"顾客任务与使用场景","core":"顾客选择方案是为了完成特定任务并获得功能、情绪或社会结果。","action":"描述触发场景、期望进展、阻力和现有做法","caution":"把产品功能直接写成顾客需求会倒置分析。","source_key":"book_business_model_generation","source_locator":"Customer segments and value propositions","tags":["顾客任务","场景"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"value_proposition","category":"顾客价值","title":"价值主张","core":"价值主张应连接具体顾客问题、收益与项目能够提供的解决方式。","action":"逐项对应顾客痛点、收益、产品能力和已有证据","caution":"“更好更快更智能”若无比较对象和证据没有判断价值。","source_key":"book_business_model_generation","source_locator":"Value propositions","tags":["价值主张","痛点"],"node_keys":["business_model_validation"]},
+    {"key":"buying_behavior","category":"消费者行为","title":"购买决策过程","core":"顾客会经历问题识别、信息搜索、方案评估、购买和使用后评价。","action":"找出每一阶段的疑问、影响者、证据和阻力","caution":"只优化广告曝光可能无法解决购买后的风险顾虑。","source_key":"book_marketing_management_16","source_locator":"Analyzing consumer markets","tags":["购买决策","行为"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"perceived_risk","category":"消费者行为","title":"感知风险与信任","core":"顾客会评估金钱、时间、功能、隐私和社会评价等风险。","action":"记录拒绝原因并为高频风险设计验证证据","caution":"用更多宣传替代保障、试用或真实证据通常无效。","source_key":"book_marketing_management_16","source_locator":"Consumer decision influences","tags":["信任","风险"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"product_levels","category":"产品策略","title":"核心价值与产品层次","core":"产品不仅包括功能，还包括核心利益、实际交付和附加服务。","action":"分别写清顾客买什么结果、收到什么和获得什么支持","caution":"堆叠功能可能增加成本却不增加顾客价值。","source_key":"book_marketing_management_16","source_locator":"Designing and managing products","tags":["产品","服务"],"node_keys":["business_model_validation"]},
+    {"key":"mvp_experiment","category":"产品策略","title":"最小可行验证","core":"最小验证用于以最低成本获得关键假设的真实证据。","action":"选择风险最高假设并设计能触发真实行动的原型","caution":"功能少的成品不等于有明确学习目标的实验。","source_key":"book_testing_business_ideas","source_locator":"Experiment design","tags":["原型","实验"],"node_keys":["market_validation"]},
+    {"key":"pricing_value","category":"定价与收益","title":"基于价值的定价","core":"价格需要连接顾客获得的价值、替代方案、支付能力和项目成本。","action":"通过真实报价比较接受、拒绝和条件变化","caution":"问“你愿意付多少钱”常得到不可靠的礼貌回答。","source_key":"book_marketing_management_16","source_locator":"Developing pricing strategies","tags":["定价","支付意愿"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"pricing_structure","category":"定价与收益","title":"价格结构与收费方式","core":"一次性、订阅、按使用、佣金和分层定价会改变顾客风险与收入稳定性。","action":"比较谁付费、何时付费、按什么计量和退出条件","caution":"收费方式必须与价值发生时点和顾客习惯匹配。","source_key":"book_business_model_generation","source_locator":"Revenue streams","tags":["收费模式","收入"],"node_keys":["business_model_validation"]},
+    {"key":"channel","category":"渠道与传播","title":"渠道功能与选择","core":"渠道承担认知、评估、购买、交付和售后等不同功能。","action":"逐阶段比较自有、合作与平台渠道的成本和控制力","caution":"粉丝数量不能直接代表有效触达或成交。","source_key":"book_business_model_generation","source_locator":"Channels","tags":["渠道","触达"],"node_keys":["business_model_validation"]},
+    {"key":"message","category":"渠道与传播","title":"核心信息与证据表达","core":"传播需要让目标顾客快速理解相关问题、差异价值、可信证据和行动入口。","action":"用顾客语言测试标题、证据、行动按钮和理解偏差","caution":"夸张承诺会带来信任、交易和合规风险。","source_key":"book_marketing_management_16","source_locator":"Designing marketing communications","tags":["传播","信息"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"sales_funnel","category":"销售与转化","title":"销售漏斗","core":"销售漏斗把有效线索、沟通、报价、成交和回款分阶段观察。","action":"统一每阶段定义并记录数量、耗时和流失原因","caution":"把所有咨询都算作高意向客户会掩盖真实转化。","source_key":"book_marketing_management_16","source_locator":"Managing personal selling","tags":["销售","转化"],"node_keys":["market_validation","business_model_validation"]},
+    {"key":"service_quality","category":"服务与关系","title":"服务质量与期望差距","core":"服务体验取决于顾客期望与实际过程和结果之间的差距。","action":"记录关键接触点、承诺、等待、异常和恢复体验","caution":"只统计满意度均值会隐藏具体失败环节。","source_key":"book_marketing_management_16","source_locator":"Designing and managing services","tags":["服务质量","体验"],"node_keys":["business_model_validation"]},
+    {"key":"retention","category":"服务与关系","title":"留存、复购与顾客关系","core":"留存反映顾客是否持续获得价值，复购和推荐需要分开观察。","action":"按顾客批次跟踪使用、复购、推荐和流失原因","caution":"一次促销带来的成交不能证明长期关系成立。","source_key":"book_marketing_management_16","source_locator":"Building customer loyalty","tags":["留存","复购"],"node_keys":["business_model_validation"]},
+    {"key":"experiment_decision","category":"验证与增长","title":"营销实验与决策阈值","core":"营销实验需要事先定义假设、变量、样本、周期、阈值和后续决定。","action":"在看到结果前写下通过、不通过和继续观察标准","caution":"结果出来后修改阈值会制造虚假成功。","source_key":"book_testing_business_ideas","source_locator":"Test cards and learning cards","tags":["实验","阈值"],"node_keys":["market_validation","business_model_validation"]}
+  ]
+}
