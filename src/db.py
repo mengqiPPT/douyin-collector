@@ -649,7 +649,7 @@ REQUIRED_TABLES = {
 def connect(database_path: str | Path) -> sqlite3.Connection:
     path = Path(database_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(path)
+    connection = sqlite3.connect(path, timeout=30)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
@@ -657,6 +657,7 @@ def connect(database_path: str | Path) -> sqlite3.Connection:
 
 def init_database(database_path: str | Path) -> None:
     with closing(connect(database_path)) as connection:
+        connection.execute("PRAGMA journal_mode = WAL")
         connection.executescript(SCHEMA)
         connection.commit()
     from src.professional_kb import seed_professional_knowledge_base

@@ -26,3 +26,7 @@ borderColor = "#DDE4E0"
 [client]
 toolbarMode = "minimal"
 showErrorDetails = "none"
+
+[server]
+maxUploadSize = 10
+maxMessageSize = 60

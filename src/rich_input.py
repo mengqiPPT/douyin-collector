@@ -19,6 +19,9 @@ from src.llm import request_qwen_audio_transcription, request_qwen_image_descrip
 MAX_FILE_BYTES = 8 * 1024 * 1024
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
 MAX_CONTEXT_CHARS = 32_000
+MAX_ATTACHMENTS = 5
+MAX_DOCX_XML_BYTES = 4 * 1024 * 1024
+MAX_PDF_PAGES = 30
 
 
 @dataclass(frozen=True)
@@ -47,17 +50,28 @@ def _decode_text(data: bytes) -> str:
 
 def _extract_docx(data: bytes) -> str:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        if archive.getinfo("word/document.xml").file_size > MAX_DOCX_XML_BYTES:
+            raise ValueError("Word 正文过大，请拆分文档后重新上传。")
         document = archive.read("word/document.xml")
-    root = ElementTree.fromstring(document)
+    try:
+        root = ElementTree.fromstring(document)
+    except ElementTree.ParseError as exc:
+        raise ValueError("Word 正文无法解析。") from exc
     texts = [node.text for node in root.iter() if node.tag.endswith("}t") and node.text]
     return "\n".join(texts)
 
 
 def _extract_pdf(data: bytes) -> str:
     from pypdf import PdfReader
+    from pypdf.errors import PdfReadError
 
-    reader = PdfReader(io.BytesIO(data))
-    return "\n".join((page.extract_text() or "").strip() for page in reader.pages)
+    try:
+        reader = PdfReader(io.BytesIO(data))
+        if len(reader.pages) > MAX_PDF_PAGES:
+            raise ValueError("PDF 超过 30 页，请拆分文档后重新上传。")
+        return "\n".join((page.extract_text() or "").strip() for page in reader.pages)
+    except PdfReadError as exc:
+        raise ValueError("PDF 无法解析，请确认文件未损坏。") from exc
 
 
 def _extract_tabular_text(data: bytes, suffix: str) -> str:
@@ -108,7 +122,10 @@ def prepare_rich_input(
         used_voice = True
         display_text = f"{display_text}\n{transcript}".strip()
 
-    for payload in files:
+    attachments = list(files)
+    if len(attachments) > MAX_ATTACHMENTS:
+        raise ValueError("每次最多上传 5 个附件。")
+    for payload in attachments:
         if len(payload.data) > MAX_FILE_BYTES:
             raise ValueError(f"附件“{payload.name}”超过 8MB，请压缩后重新发送。")
         suffix = Path(payload.name).suffix.lower()

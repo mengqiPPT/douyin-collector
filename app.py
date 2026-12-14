@@ -198,7 +198,16 @@ st.html(
 )
 
 settings = get_settings()
-init_database(settings.database_path)
+
+
+@st.cache_resource(show_spinner=False)
+def _initialize_database(path: str) -> str:
+    """Seed the shared knowledge base once per server process."""
+    init_database(path)
+    return path
+
+
+_initialize_database(str(settings.database_path))
 if "visitor_user_id" not in st.session_state:
     st.session_state["visitor_user_id"] = create_session_user(settings.database_path)
 user_id = st.session_state["visitor_user_id"]
