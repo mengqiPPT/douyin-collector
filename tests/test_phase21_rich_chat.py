@@ -65,10 +65,17 @@ class Phase21RichChatTests(unittest.TestCase):
         self.assertNotIn("三位学生", result.message)
         self.assertIn("三位学生", result.context)
 
-    def test_rejects_too_many_attachments_before_processing(self) -> None:
+    @patch("src.rich_input.request_qwen_audio_transcription")
+    def test_rejects_too_many_attachments_before_processing(self, mocked_audio) -> None:
         files = [AttachmentPayload(f"{index}.txt", "text/plain", b"x") for index in range(6)]
         with self.assertRaisesRegex(ValueError, "最多上传 5 个附件"):
-            prepare_rich_input("检查附件", files=files)
+            prepare_rich_input(
+                "检查附件",
+                files=files,
+                audio=AttachmentPayload("voice.wav", "audio/wav", b"RIFF-test"),
+                model_settings=[self._model("阿里云千问", "model.qwen")],
+            )
+        mocked_audio.assert_not_called()
 
     def test_rejects_compressed_word_bomb(self) -> None:
         buffer = io.BytesIO()
@@ -154,3 +161,4 @@ class Phase21RichChatTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

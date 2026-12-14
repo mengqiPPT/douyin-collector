@@ -19,6 +19,7 @@ from src.llm import request_qwen_audio_transcription, request_qwen_image_descrip
 MAX_FILE_BYTES = 8 * 1024 * 1024
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
 MAX_CONTEXT_CHARS = 32_000
+MAX_MESSAGE_CHARS = 12_000
 MAX_ATTACHMENTS = 5
 MAX_DOCX_XML_BYTES = 4 * 1024 * 1024
 MAX_PDF_PAGES = 30
@@ -107,6 +108,14 @@ def prepare_rich_input(
     models = list(model_settings)
     qwen = _qwen_provider(models)
     display_text = str(text).strip()
+    if len(display_text) > MAX_MESSAGE_CHARS:
+        raise ValueError("文字内容过长，请控制在 12000 字以内。")
+    attachments = list(files)
+    if len(attachments) > MAX_ATTACHMENTS:
+        raise ValueError("每次最多上传 5 个附件。")
+    for payload in attachments:
+        if len(payload.data) > MAX_FILE_BYTES:
+            raise ValueError(f"附件“{payload.name}”超过 8MB，请压缩后重新发送。")
     context_parts: list[str] = []
     names: list[str] = []
     used_voice = False
@@ -122,12 +131,7 @@ def prepare_rich_input(
         used_voice = True
         display_text = f"{display_text}\n{transcript}".strip()
 
-    attachments = list(files)
-    if len(attachments) > MAX_ATTACHMENTS:
-        raise ValueError("每次最多上传 5 个附件。")
     for payload in attachments:
-        if len(payload.data) > MAX_FILE_BYTES:
-            raise ValueError(f"附件“{payload.name}”超过 8MB，请压缩后重新发送。")
         suffix = Path(payload.name).suffix.lower()
         names.append(payload.name)
         try:
@@ -171,3 +175,4 @@ def prepare_rich_input(
         attachment_names=tuple(names),
         used_voice=used_voice,
     )
+
