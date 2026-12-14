@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from src.config import Settings
 from src.agent_system import list_agent_runs
-from src.db import ensure_demo_user, init_database
+from src.db import create_session_user, ensure_demo_user, init_database
 from src.intake import (
     confirm_intake,
     get_or_create_intake,
@@ -153,6 +153,34 @@ class Phase16ConversationalIntakeTests(unittest.TestCase):
         self.assertIsNone(result["project_id"])
         self.assertIn("直接结论", result["intake"]["messages"][-1]["content"])
         self.assertIsNone(get_active_project(self.db_path, self.user_id))
+
+    @patch("src.intake.retrieve_plugin_cards_for_agent", return_value=[])
+    @patch("src.intake.request_chat_completion_group")
+    def test_intake_followup_uses_current_visitors_topic_and_history(self, chat, cards) -> None:
+        chat.return_value = ("先记录真实的换书行为。", "", ["测试模型"])
+        first = "我们是三人学生团队，想做教材交换，怎么验证需求？"
+        run_intake_conversation_turn(self.settings, self.user_id, first)
+        self.assertEqual(cards.call_args.args[2], "market_validation")
+        followup = "那下一步怎么做？"
+        result = run_intake_conversation_turn(self.settings, self.user_id, followup)
+        self.assertEqual(
+            chat.call_args.args[1][1:],
+            [
+                {"role": "user", "content": first},
+                {"role": "assistant", "content": chat.return_value[0]},
+                {"role": "user", "content": followup},
+            ],
+        )
+        self.assertEqual(result["intake"]["completed_count"], 0)
+        run_intake_conversation_turn(self.settings, self.user_id, "做完访谈，团队该怎么分工？")
+        self.assertEqual(cards.call_args.args[2], "team_governance")
+        run_intake_conversation_turn(self.settings, self.user_id, followup)
+        self.assertEqual(cards.call_args.args[2], "team_governance")
+
+        other = create_session_user(self.db_path)
+        run_intake_conversation_turn(self.settings, other, "我们团队怎么定价？")
+        self.assertEqual(cards.call_args.args[2], "business_model_validation")
+        self.assertEqual(len(chat.call_args.args[1]), 2)
 
     def test_one_input_distinguishes_questions_from_project_facts(self) -> None:
         intake = run_intake_turn(

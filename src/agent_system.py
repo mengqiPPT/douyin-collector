@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import Settings
+from src.conversation_intent import knowledge_node_for_question
 from src.db import connect, fetch_all
 from src.llm import ai_service_unavailable, request_chat_completion_group, require_ai_services
 from src.knowledge_plugins import retrieve_plugin_cards_for_agent
@@ -365,33 +366,6 @@ def _source_list(
     return sources[:8]
 
 
-def _knowledge_node_for_question(question: str, current_node_key: str) -> str:
-    """按问题触发专业知识域，允许在团队节点咨询公司、市场等跨节点问题。"""
-    text = str(question)
-    routes = (
-        (
-            "company_registration_preparation",
-            ("公司", "注册", "营业执照", "经营范围", "股东", "出资", "法人", "开票", "发票", "税务", "正式合同"),
-        ),
-        (
-            "team_governance",
-            ("团队", "成员", "分工", "决策权", "退出", "交接", "成果归属", "贡献"),
-        ),
-        (
-            "market_validation",
-            ("市场", "用户访谈", "顾客", "需求验证", "竞品", "样本", "实验阈值"),
-        ),
-        (
-            "business_model_validation",
-            ("商业模式", "收入", "成本", "渠道", "定价", "价值主张", "盈利"),
-        ),
-    )
-    for node_key, keywords in routes:
-        if any(keyword in text for keyword in keywords):
-            return node_key
-    return current_node_key
-
-
 def _offline_reply(
     project: dict[str, Any],
     prompt: str,
@@ -511,6 +485,7 @@ def _system_prompt(
 4. 只有一个缺失事实会实质改变结论时，才可在结尾列出“如需进一步判断，请补充：……”，不得连续追问。
 5. 涉及时效性法律、登记或税务内容，明确官方核验边界。
 6. 不展示内部思维链，不声称调用了没有调用的工具，总长度控制在900字以内。
+7. 未经验证的数量和阈值要注明是可调整的示例。按先后顺序安排任务，不虚构日期、访谈原话或调查结果。
 
 当前项目：
 {_project_context(project)}
@@ -545,7 +520,7 @@ def run_project_coach(
     node_instance_id = int(node["id"]) if node.get("id") else None
     node_key = str(node.get("node_key", ""))
     node_title = str(node.get("title", "项目整体问题"))
-    knowledge_node_key = _knowledge_node_for_question(question, node_key)
+    knowledge_node_key = knowledge_node_for_question(question, node_key)
     package = (
         get_professional_node(settings.database_path, knowledge_node_key)
         if knowledge_node_key

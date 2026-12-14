@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import Settings
-from src.conversation_intent import is_help_request
+from src.conversation_intent import is_help_request, knowledge_node_for_question
 from src.db import connect, fetch_all
 from src.knowledge_plugins import retrieve_plugin_cards_for_agent
 from src.llm import (
@@ -378,17 +378,6 @@ def run_intake_turn(
     return get_intake(settings.database_path, user_id, int(intake["id"]))
 
 
-def _intake_help_node(message: str) -> str:
-    text = str(message)
-    if any(word in text for word in ("公司", "注册", "营业执照", "经营范围", "股东", "出资", "开票", "发票", "合同")):
-        return "company_registration_preparation"
-    if any(word in text for word in ("团队", "成员", "分工", "决策", "退出", "交接")):
-        return "team_governance"
-    if any(word in text for word in ("商业模式", "收入", "成本", "定价", "渠道")):
-        return "business_model_validation"
-    return "market_validation"
-
-
 def _run_intake_help_turn(
     settings: Settings,
     user_id: int,
@@ -400,7 +389,17 @@ def _run_intake_help_turn(
     """在项目尚未建立时也先回答明确问题，不用建档问题打断用户。"""
     selected = require_ai_services(settings, model_settings)
     intake = get_or_create_intake(settings.database_path, user_id)
-    node_key = _intake_help_node(message)
+    # 只使用当前访谈最近三轮，限制长消息反复传给模型的成本。
+    history = [
+        {"role": item["role"], "content": item["content"][:1200]}
+        for item in intake["messages"][-6:]
+        if item["role"] in {"user", "assistant"} and item["mode"] != "系统引导"
+    ]
+    node_key = "market_validation"
+    for turn in history:
+        if turn["role"] == "user":
+            node_key = knowledge_node_for_question(turn["content"], node_key)
+    node_key = knowledge_node_for_question(message, node_key)
     cards = retrieve_plugin_cards_for_agent(
         settings.database_path,
         message,
@@ -422,13 +421,15 @@ def _run_intake_help_turn(
 必须先给有用答案，禁止用反问或建档问题代替回答。使用“直接结论、判断条件、现在怎么做、需要保存的证据”四段结构，行动步骤控制在3至5步。
 信息不足时给出分层建议并标注暂定条件；最多在结尾列出一个可选补充信息，不得连续追问。
 涉及登记、法律、税务或政策时，说明应以所在地官方入口和专业意见为准。不得虚构用户项目事实。
+结合前文回答追问，不把之前的建议当作已发生的事实。区分用户证据和建议，未验证的数量或阈值要注明是可调整的示例。
+按实际先后顺序安排任务，不虚构日期、访谈原话或调查结果。回答控制在450字以内。
 可用的专业知识卡：{json.dumps(knowledge, ensure_ascii=False)}"""
     user_content = message
     if context:
         user_content += f"\n\n本轮附件或语音补充信息：\n{context}"
     response, error, used_models = request_chat_completion_group(
         settings,
-        [{"role": "system", "content": system}, {"role": "user", "content": user_content}],
+        [{"role": "system", "content": system}, *history, {"role": "user", "content": user_content}],
         requested=selected,
     )
     if response is None:

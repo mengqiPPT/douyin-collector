@@ -9,6 +9,36 @@ from __future__ import annotations
 import re
 
 
+TOPIC_TERMS = {
+    "company_registration_preparation": (
+        "注册公司", "公司注册", "设立公司", "营业执照", "经营范围", "股东", "出资",
+        "法人", "开票", "发票", "税务", "合同",
+    ),
+    "team_governance": ("分工", "决策", "退出", "交接", "成果归属", "贡献", "职责"),
+    "market_validation": (
+        "需求验证", "验证需求", "验证市场", "市场验证", "访谈", "调研", "竞品",
+        "样本", "实验阈值", "需求是否", "真实需求",
+    ),
+    "business_model_validation": ("商业模式", "收入", "成本", "渠道", "定价", "价值主张", "盈利"),
+}
+
+
+def knowledge_node_for_question(question: str, fallback: str) -> str:
+    """优先使用提问中的具体任务，最后才参考团队、公司等背景词。"""
+    text = question.strip()
+    for clause in reversed(re.split(r"[。！？!?；;，,\n]", text)):
+        for node, terms in TOPIC_TERMS.items():
+            if any(term in clause for term in terms):
+                return node
+    if any(term in text for term in ("公司", "注册")):
+        return "company_registration_preparation"
+    if any(term in text for term in ("团队", "成员")):
+        return "team_governance"
+    if any(term in text for term in ("市场", "顾客", "需求")):
+        return "market_validation"
+    return fallback
+
+
 HELP_PATTERNS = (
     r"[?？]",
     r"(?:^|[，。；、\s])请问",
